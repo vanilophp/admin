@@ -1,7 +1,7 @@
 # Vanilo Admin Changelog
 
-## Unreleased
-#### 2026-XX-YY
+## 6.2.0
+#### 2026-12-31
 
 - Changed the minimum Laravel versions to v12.77 and v13.46, respectively
 - Added PHP 8.6 support
