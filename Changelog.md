@@ -1,5 +1,8 @@
 # Vanilo Admin Changelog
 
+## Unreleased
+#### 2026-XX-YY
+
 ## 6.1.0
 #### 2026-11-24
 
