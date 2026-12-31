@@ -1,4 +1,6 @@
 <?php
+    /** @var \Vanilo\Admin\Support\VariantFormFields|null $variantFields Only present on the variant forms */
+    $variantFields ??= null;
     $backorder = old('backorder', $model->backorder);
     $backorderEnabled = (0 !== $backorder && 0.0 !== $backorder); // In PHP 0.0 !== 0 !
     $backorderUnlimited = is_null($backorder);
@@ -87,9 +89,9 @@
         <div class="mb-3 col-md-6 col-xl-4">
             <label class="form-control-label">{{ __('Price') }}</label>
             <div class="input-group">
-                {{ Form::text('price', null, [
+                {{ Form::text('price', $variantFields?->value('price'), [
                         'class' => 'form-control' . ($errors->has('price') ? ' is-invalid' : ''),
-                        'placeholder' => __('Price')
+                        'placeholder' => $variantFields?->inherited('price') ?? __('Price')
                     ])
                 }}
                 <span class="input-group-text">
@@ -105,9 +107,9 @@
         <div class="mb-3 col-md-6 col-xl-4">
             <label class="form-control-label">{{ __('Original Price') }}</label>
             <div class="input-group">
-                {{ Form::text('original_price', null, [
+                {{ Form::text('original_price', $variantFields?->value('original_price'), [
                         'class' => 'form-control' . ($errors->has('original_price') ? ' is-invalid' : ''),
-                        'placeholder' => __('optional')
+                        'placeholder' => $variantFields?->inherited('original_price') ?? __('optional')
                     ])
                 }}
                 <span class="input-group-text">

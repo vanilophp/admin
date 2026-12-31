@@ -8,6 +8,8 @@
 - Added the weight, length, width and height fields to the product, master product and variant forms
 - Added the optional `summary` attribute to the `collapsible-form-block` component
 - Changed the product, master product and variant requests to reject negative weight and dimension values
+- Changed the state and shipping category selects of the variant form to offer the "Same as master" option, which is the default for new variants
+- Fixed the variant form, which wrote the price, original price, excerpt, subtitle, state and shipping category of the master product to the variant as its own values. The inherited values are only shown as placeholders
 
 ## 6.1.0
 #### 2026-11-24

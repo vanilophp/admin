@@ -1,3 +1,6 @@
+<?php
+    $variantFields = new \Vanilo\Admin\Support\VariantFormFields($variant, $master, $errors->any());
+?>
 <div class="mb-3">
     <div class="input-group">
         <span class="input-group-text">
@@ -25,9 +28,9 @@
                     <x-vanilo::help-tooltip>{{ __('The subtitle is optional and can be used to show an extra single-line description of the product in listings and detail pages.') }}</x-vanilo::help-tooltip>
                 </div>
                 <div class="col col-md-8 col-lg-9 col-xl-10">
-                    {{ Form::text('subtitle', null, [
+                    {{ Form::text('subtitle', $variantFields->value('subtitle'), [
                     'class' => 'form-control form-control-sm' . ($errors->has('subtitle') ? ' is-invalid': ''),
-                    'placeholder' => __('Optional product subtitle')
+                    'placeholder' => $variantFields->inherited('subtitle') ?? __('Optional product subtitle')
                 ])
             }}
                     @if ($errors->has('subtitle'))
@@ -40,13 +43,15 @@
 
 </x-vanilo::collapsible-form-block>
 
+<p class="small text-secondary mb-0">{{ __('Price, original price, state, shipping category, subtitle, short description, weight and dimensions are taken from the master product when left empty.') }}</p>
+
 @include('vanilo::product._commerce_attributes', ['model' => $variant])
 
 <div class="px-2 bg-light rounded">
     @include('vanilo::product._settings', ['exclTaxCat' => true])
 </div>
 
-@include('vanilo::product._dimensions', ['model' => $variant, 'master' => $master])
+@include('vanilo::product._dimensions', ['model' => $variant])
 
 <div class="mb-3">
     <x-vanilo::collapsible-form-block name="description" :label="__('Description')" label-size="5" fields="description">
@@ -65,9 +70,9 @@
 
 <div class="mb-3">
     <x-vanilo::collapsible-form-block name="short-description" :label="__('Short Description')" label-size="5" fields="excerpt">
-        {{ Form::textarea('excerpt', null, [
+        {{ Form::textarea('excerpt', $variantFields->value('excerpt'), [
             'class' => 'form-control form-control-sm' . ($errors->has('excerpt') ? ' is-invalid' : ''),
-            'placeholder' => __('Short Description'),
+            'placeholder' => $variantFields->inherited('excerpt') ?? __('Short Description'),
             'rows' => 4
             ])
         }}

@@ -1,21 +1,16 @@
 <?php
-    // Variants inherit the empty values from their master. The inherited values must only be displayed as
-    // placeholders, otherwise saving the form would write them to the variant as if they were its own
-    $master ??= null;
-    $hint ??= $master ? __('Leave a field empty to use the value of the master product.') : null;
+    /** @var \Vanilo\Admin\Support\VariantFormFields|null $variantFields Only present on the variant forms */
+    $variantFields ??= null;
+    $hint ??= $variantFields ? __('Leave a field empty to use the value of the master product.') : null;
     $weightUnit = config('vanilo.checkout.default.weight_unit', 'kg');
     $lengthUnit = config('vanilo.checkout.default.length_unit', 'cm');
     $dimensionLabels = ['length' => __('Length'), 'width' => __('Width'), 'height' => __('Height')];
 
-    $ownValues = [
-        'weight' => !$master || $model->hasOwnWeight() ? $model->weight : null,
-        'length' => !$master || $model->hasOwnLength() ? $model->length : null,
-        'width' => !$master || $model->hasOwnWidth() ? $model->width : null,
-        'height' => !$master || $model->hasOwnHeight() ? $model->height : null,
-    ];
+    $ownValues = [];
     $inheritedValues = [];
-    foreach (array_keys($ownValues) as $field) {
-        $inheritedValues[$field] = $master?->{$field};
+    foreach (['weight', ...array_keys($dimensionLabels)] as $field) {
+        $ownValues[$field] = $variantFields ? $variantFields->own($field) : $model->{$field};
+        $inheritedValues[$field] = $variantFields?->inherited($field);
     }
 
     $summarize = function (array $fields, string $unit) use ($ownValues, $inheritedValues): ?string {
@@ -34,9 +29,6 @@
         $summarize(array_keys($dimensionLabels), $lengthUnit),
     ])) ?: __('Not set');
 
-    // An empty string (unlike null) stops the form builder from reading the (inherited) value from the model.
-    // After a failed validation the old input is used, thus a field that was just emptied has to remain empty
-    $valueOf = fn (string $field) => $errors->any() ? '' : ($ownValues[$field] ?? '');
     $attributesOf = fn (string $field, string $label) => [
         'class' => 'form-control inherited-placeholder' . ($errors->has($field) ? ' is-invalid' : ''),
         'placeholder' => $inheritedValues[$field] ?? '',
@@ -50,7 +42,7 @@
             <div class="mb-3 col-12 col-md-4">
                 <label class="form-control-label">{{ __('Weight') }}</label>
                 <div class="input-group">
-                    {{ Form::text('weight', $valueOf('weight'), $attributesOf('weight', __('Weight'))) }}
+                    {{ Form::text('weight', $variantFields?->value('weight'), $attributesOf('weight', __('Weight'))) }}
                     <span class="input-group-text">{{ $weightUnit }}</span>
                 </div>
                 @if ($errors->has('weight'))
@@ -63,7 +55,7 @@
                 <label class="form-control-label">{{ implode(' × ', $dimensionLabels) }}</label>
                 <div class="input-group">
                     @foreach ($dimensionLabels as $field => $label)
-                        {{ Form::text($field, $valueOf($field), $attributesOf($field, $label)) }}
+                        {{ Form::text($field, $variantFields?->value($field), $attributesOf($field, $label)) }}
                         <span class="input-group-text">{{ $loop->last ? $lengthUnit : '×' }}</span>
                     @endforeach
                 </div>
