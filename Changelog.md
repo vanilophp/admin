@@ -3,6 +3,8 @@
 ## Unreleased
 #### 2026-XX-YY
 
+- Changed the minimum Laravel versions to v12.77 and v13.46, respectively
+- Added PHP 8.6 support
 - Added the weight, length, width and height fields to the product, master product and variant forms
 - Added the optional `summary` attribute to the `collapsible-form-block` component
 - Changed the product, master product and variant requests to reject negative weight and dimension values
