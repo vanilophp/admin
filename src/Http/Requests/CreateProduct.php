@@ -48,10 +48,10 @@ class CreateProduct extends FormRequest implements CreateProductContract
             'subtitle' => 'sometimes|nullable|string|max:255',
             'slug' => 'sometimes|nullable|string|max:255',
             'description' => 'sometimes|nullable|string',
-            'weight' => 'sometimes|nullable|numeric',
-            'height' => 'sometimes|nullable|numeric',
-            'width' => 'sometimes|nullable|numeric',
-            'length' => 'sometimes|nullable|numeric',
+            'weight' => 'sometimes|nullable|numeric|min:0',
+            'height' => 'sometimes|nullable|numeric|min:0',
+            'width' => 'sometimes|nullable|numeric|min:0',
+            'length' => 'sometimes|nullable|numeric|min:0',
             'custom_attributes' => 'sometimes|nullable|array',
         ];
     }

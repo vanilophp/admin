@@ -46,6 +46,8 @@
     @include('vanilo::product._settings', ['exclTaxCat' => true])
 </div>
 
+@include('vanilo::product._dimensions', ['model' => $variant, 'master' => $master])
+
 <div class="mb-3">
     <x-vanilo::collapsible-form-block name="description" :label="__('Description')" label-size="5" fields="description">
         {{ Form::textarea('description', null,

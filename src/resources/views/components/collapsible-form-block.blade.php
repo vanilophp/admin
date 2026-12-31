@@ -8,7 +8,7 @@
 ?>
 <h{{ $labelSize ?? '5' }}><a data-bs-toggle="collapse" href="#collapsible-{{ $name }}" class="collapse-toggler-heading"
     @if ($cfbHasErrors)aria-expanded="true"@endif
-><small>{!! icon('>') !!}</small> {{ $label ?? 'Collapse' }}</a></h{{ $labelSize ?? '5' }}>
+><small>{!! icon('>') !!}</small> {{ $label ?? 'Collapse' }}</a>@isset($summary) <small class="text-secondary fw-normal fs-6">{{ $summary }}</small>@endisset</h{{ $labelSize ?? '5' }}>
 
 <div id="collapsible-{{ $name }}" @class(['collapse', 'show' => $cfbHasErrors])>
     <div class="callout">

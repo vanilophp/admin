@@ -62,6 +62,8 @@
     @include('vanilo::product._settings')
 </div>
 
+@include('vanilo::product._dimensions', ['model' => $product, 'hint' => __('Variants use these values unless they have their own.')])
+
 <div class="mb-3">
     <x-vanilo::collapsible-form-block name="description" :label="__('Description')" label-size="5" fields="description">
         {{ Form::textarea('description', null,

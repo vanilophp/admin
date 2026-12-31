@@ -41,10 +41,10 @@ class UpdateMasterProduct extends FormRequest implements UpdateMasterProductCont
             'slug' => 'sometimes|nullable|string|max:255',
             'meta_keywords' => 'sometimes|nullable|string|max:2047',
             'meta_description' => 'sometimes|nullable|string|max:4095',
-            'weight' => 'sometimes|nullable|numeric',
-            'height' => 'sometimes|nullable|numeric',
-            'width' => 'sometimes|nullable|numeric',
-            'length' => 'sometimes|nullable|numeric',
+            'weight' => 'sometimes|nullable|numeric|min:0',
+            'height' => 'sometimes|nullable|numeric|min:0',
+            'width' => 'sometimes|nullable|numeric|min:0',
+            'length' => 'sometimes|nullable|numeric|min:0',
             'custom_attributes' => 'sometimes|nullable|array',
         ];
     }

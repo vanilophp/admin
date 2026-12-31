@@ -3,6 +3,10 @@
 ## Unreleased
 #### 2026-XX-YY
 
+- Added the weight, length, width and height fields to the product, master product and variant forms
+- Added the optional `summary` attribute to the `collapsible-form-block` component
+- Changed the product, master product and variant requests to reject negative weight and dimension values
+
 ## 6.1.0
 #### 2026-11-24
 
